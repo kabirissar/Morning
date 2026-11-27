@@ -1,0 +1,56 @@
+/* The distraction check (compact v2): a black shape that grows a little out of the MacBook notch.
+   Sized to Apple's Dynamic Island range: strips are the notch height, the question is 380 x ~92. */
+:root {
+  --lime: #c6f432; --violet: #a78bfa; --violet-text: #c4b5fd; --pink: #ff4fa3; --pink-text: #ff8cc4;
+  --amber: #fbbf24; --amber-text: #fcd56b; --text: #f5f5f5; --muted: #c9c9ce;
+  color-scheme: dark;
+}
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body { font: 13px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; user-select: none; }
+
+.island {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 190px; height: 32px; background: #000; border-radius: 0 0 14px 14px; opacity: 0;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0);
+  transition: width .34s cubic-bezier(.3, 1.25, .5, 1), height .34s cubic-bezier(.3, 1.2, .5, 1), border-radius .3s, box-shadow .3s, opacity .18s;
+}
+.island.on { opacity: 1; box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+.island.big { border-radius: 0 0 22px 22px; }
+.island::before, .island::after { content: ''; position: absolute; top: 0; width: 10px; height: 10px; }
+.island::before { left: -10px; background: radial-gradient(circle at 0 100%, transparent 9.5px, #000 10px); }
+.island::after { right: -10px; background: radial-gradient(circle at 100% 100%, transparent 9.5px, #000 10px); }
+
+.inner { position: absolute; inset: 0; opacity: 0; overflow: hidden; border-radius: inherit; transition: opacity .16s .1s; }
+.island.on .inner { opacity: 1; }
+
+/* Top band: content only in the two "wings" either side of the camera; the middle is left empty
+   at exactly the notch's width (measured from macOS), so nothing ever sits under the camera. */
+.band { display: flex; align-items: center; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.band .gap { flex: none; height: 100%; }
+.wing { display: flex; align-items: center; gap: 7px; min-width: 0; height: 100%; box-sizing: border-box; flex: none; }
+.wing.l { padding: 0 8px 0 16px; }
+.wing.r { padding: 0 16px 0 8px; justify-content: flex-end; }
+.wing span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.tick { width: 16px; height: 16px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; flex: none; }
+.clickable { cursor: pointer; }
+
+/* The countdown ring: one smooth CSS transition, never stepped. */
+.ring { width: 16px; height: 16px; transform: rotate(-90deg); flex: none; }
+.ring circle { fill: none; stroke-width: 2.2; }
+.ring .fg { stroke-linecap: round; stroke-dasharray: 37.7; }
+
+/* The question row under the band. */
+.row { display: flex; align-items: center; gap: 5px; padding: 6px 10px 0 16px; box-sizing: border-box; }
+.row .q { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row button { height: 30px; padding: 0 10px; border-radius: 15px; border: none; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; background: #1c1c20; color: var(--muted); }
+.row button.go { background: var(--lime); color: #0a0a0a; font-weight: 650; }
+.row button.brk { background: #231c38; color: var(--violet-text); }
+.row button.dis { background: #2a1020; color: var(--pink-text); }
+.row button:hover { filter: brightness(1.18); }
+.row button:active { transform: scale(.97); }
+
+.avatar { width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; font-size: 9px; font-weight: 800; flex: none;
+  color: color-mix(in srgb, var(--c, #fff) 80%, #fff); background: color-mix(in srgb, var(--c, #fff) 24%, #111); }
+.avatar.has-ic { background: transparent; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: contain; display: block; }

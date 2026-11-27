@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Stay focused</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { height: 100%; background: transparent; overflow: hidden; }
+  .bg { position: fixed; inset: 0; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(28px) saturate(1.2); display: grid; place-items: center; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .box { text-align: center; max-width: 460px; padding: 20px; }
+  .ring { position: relative; width: 120px; height: 120px; margin: 0 auto 22px; }
+  .ring .c { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.01em; }
+  p { color: var(--muted); font-size: 15px; margin: 0 0 26px; }
+  .pill { font-size: 13px; padding: 4px 12px 4px 10px; }
+  .acts { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .btn.big { height: 42px; padding: 0 24px; font-size: 15px; border-radius: 12px; min-width: 240px; }
+  .links { display: flex; gap: 18px; margin-top: 8px; }
+  .links a { color: var(--muted); font-size: 13px; }
+  .links a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="bg">
+    <div class="box">
+      <div class="ring" id="ring"></div>
+      <h1>Stay in the zone</h1>
+      <p id="msg">This is on your distraction list while you're focusing.</p>
+      <div class="acts">
+        <button class="btn primary big" data-a="back">Back to work</button>
+        <div class="links">
+          <a data-a="snooze" id="snooze">Allow for 5 minutes</a>
+          <a data-a="end">End focus session</a>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="common.js"></script>
+<script src="blocker.js"></script>
+</body>
+</html>

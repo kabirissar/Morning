@@ -1,0 +1,30 @@
+{
+  "name": "morning",
+  "version": "1.0.0",
+  "description": "A private, on-device time tracker for macOS. Fills in a calendar of your day automatically.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . Morning --platform=darwin --out=dist --overwrite --app-bundle-id=local.daybook --ignore=^/dist --ignore=^/supabase --ignore=^/scripts --ignore=^/README.md --ignore=^/design-references --ignore=^/test --ignore=^/docs --ignore=^/docs --ignore=bak$ --extend-info=build/extend-info.plist",
+    "install-app": "npm run package && rm -rf ~/Applications/Daybook.app ~/Applications/Morning.app && mkdir -p ~/Applications && cp -R dist/Morning-darwin-*/Morning.app ~/Applications/ && echo \"Installed to ~/Applications/Morning.app\"",
+    "demo-data": "node scripts/seed-demo.js",
+    "test": "node --test test/*.test.js",
+    "release": "npm run package -- --ignore=/fonts/local && rm -rf dist/release && mkdir -p dist/release && ditto dist/Morning-darwin-*/Morning.app dist/release/Morning.app && codesign --force --deep --sign - dist/release/Morning.app && ditto -c -k --keepParent dist/release/Morning.app dist/release/Morning-mac.zip && echo \"Public download (without private fonts): dist/release/Morning-mac.zip\"",
+    "share": "npm run package && rm -rf dist/share && mkdir -p dist/share && ditto dist/Morning-darwin-*/Morning.app dist/share/Morning.app && codesign --force --deep --sign - dist/share/Morning.app && rm -f dist/Morning-mac.zip && ditto -c -k --keepParent dist/share/Morning.app dist/Morning-mac.zip && echo \"Ready to send: dist/Morning-mac.zip\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.2.1",
+    "electron": "^45.3.2"
+  },
+  "dependencies": {
+    "nodemailer": "^10.5.0"
+  },
+  "productName": "Morning",
+  "author": "kabirissar",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/kabirissar/Morning" },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

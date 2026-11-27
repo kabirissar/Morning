@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Summary</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { overflow-y: auto; height: 100vh; }
+  .drag { height: 38px; -webkit-app-region: drag; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+  main { padding: 0 26px 26px; }
+  h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .stat b { font-size: 20px; display: block; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat .d { font-size: 11px; margin-top: 2px; }
+  .up { color: var(--good); } .down { color: var(--bad); }
+  .card { margin-bottom: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .acts { display: flex; gap: 8px; margin-top: 16px; }
+  .hl { margin: 0; padding-left: 18px; color: var(--muted); }
+  .hl li { margin: 4px 0; }
+  .hl b { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="drag"></div>
+  <main id="m"><div class="empty"><span class="spinner"></span></div></main>
+<script src="common.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

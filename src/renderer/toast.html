@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Morning</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { background: transparent; overflow: hidden; }
+  .t {
+    margin: 8px; padding: 14px 16px 14px 14px; border-radius: 16px; display: flex; gap: 12px;
+    background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(24px);
+    border: 1px solid var(--border); box-shadow: 0 8px 30px rgba(0,0,0,.18);
+    animation: in .28s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes in { from { transform: translateX(30px); opacity: 0; } }
+  .badge { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; font-size: 17px; }
+  .body { flex: 1; min-width: 0; }
+  .title { font-weight: 650; font-size: 14px; margin-bottom: 2px; }
+  .msg { color: var(--muted); font-size: 12.5px; }
+  .acts { display: flex; gap: 6px; margin-top: 11px; flex-wrap: wrap; }
+  .x { position: absolute; top: 14px; right: 16px; border: none; background: none; color: var(--faint); cursor: pointer; font-size: 15px; line-height: 1; }
+  .x:hover { color: var(--text); }
+  .stats { display: flex; gap: 14px; margin-top: 8px; }
+  .stats div b { display: block; font-size: 16px; }
+  .stats div span { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="t" id="t"></div>
+<script src="common.js"></script>
+<script src="toast.js"></script>
+</body>
+</html>

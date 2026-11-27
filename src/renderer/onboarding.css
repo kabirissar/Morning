@@ -1,0 +1,90 @@
+/* First-run setup, in the style of Midnight Manifestations' step-by-step screens (one centred
+   question with lots of room around it, round buttons at the bottom) with Morning's black and lime. */
+/* Setup is the one place where everything, body text included, is in the heading font */
+:root { --side-font: var(--head-font); }
+body { overflow: hidden; font-family: var(--side-font); background: var(--bg); }
+.drag { -webkit-app-region: drag; }
+.ob { height: 100vh; display: flex; flex-direction: column; }
+
+/* Top: just the name, after the window buttons */
+/* Lined up with the round buttons at the bottom (28px in), below the window buttons */
+.ob-top { flex: none; display: flex; align-items: center; padding: 44px 28px 0 30px; }
+.ob-brand { font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+
+/* Middle: one centred column */
+.ob-main { flex: 1; min-height: 0; overflow-y: auto; display: flex; }
+.ob-card { margin: auto; width: min(580px, calc(100% - 96px)); padding: 32px 0 136px; display: flex; flex-direction: column; animation: rise .35s cubic-bezier(.2,.8,.2,1); }
+/* Fade only: a moving card would carry the fixed bottom buttons with it while it moves */
+@keyframes rise { from { opacity: 0; } }
+.eyebrow { text-align: center; color: var(--muted); font-size: 12.5px; font-weight: 500; letter-spacing: .02em; margin-bottom: 16px; }
+.ob-card h1 { text-align: center; font-size: 30px; font-weight: 700; letter-spacing: -.025em; margin: 0 auto 16px; line-height: 1.2; max-width: 26ch; text-wrap: balance; }
+.lead { text-align: center; color: color-mix(in srgb, var(--text) 72%, transparent); font-size: 15px; font-weight: 500; margin: 0 auto 44px; line-height: 1.6; max-width: 44ch; text-wrap: balance; }
+.big-input { width: 100%; max-width: 380px; align-self: center; height: 56px; font: 600 18px var(--side-font); text-align: center; padding: 0 18px; border-radius: 18px; border: 0; background: var(--panel-2); }
+.big-input:focus { box-shadow: 0 0 0 2px var(--accent); }
+
+/* Bottom: round back, round lime next (or the lime "Start Morning" pill) */
+/* The bar fades the page out behind it, so long steps scroll underneath instead of colliding */
+.ob-actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 56px 28px 28px; display: flex; align-items: center; justify-content: space-between; z-index: 2; background: linear-gradient(to bottom, transparent, var(--bg) 60%); pointer-events: none; }
+.ob-actions > * { pointer-events: auto; }
+.ob-round { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--panel-2); color: var(--muted); display: grid; place-items: center; cursor: pointer; transition: background .15s, opacity .15s; }
+.ob-round:hover { background: var(--panel-3); color: var(--text); }
+.ob-round svg { width: 18px; height: 18px; }
+.ob-round.solid { background: var(--accent); color: var(--on-accent); }
+.ob-round.solid:hover { background: var(--accent-2); }
+.ob-pill { height: 48px; padding: 0 30px; border-radius: 999px; border: 0; background: var(--accent); color: var(--on-accent); font: 700 14.5px var(--side-font); cursor: pointer; }
+.ob-pill:hover { background: var(--accent-2); }
+.ob-round:disabled, .ob-pill:disabled { opacity: .3; cursor: default; }
+
+/* Roles: rounded tiles; the chosen one turns lime */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.role { height: 58px; border: 0; background: var(--panel-2); border-radius: 16px; padding: 0 16px; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; color: var(--text); font: inherit; transition: background .15s; }
+.role:hover { background: var(--panel-3); }
+.role.on { background: var(--accent); color: var(--on-accent); }
+.role .e { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.06); display: grid; place-items: center; flex: none; }
+.role.on .e { background: rgba(0,0,0,.12); }
+.role .e svg, .ic svg { width: 16px; height: 16px; }
+.role b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* "How tracking works" preview */
+.preview { background: var(--panel-2); border-radius: 20px; padding: 20px 22px; }
+.pv-grid { display: grid; grid-template-columns: 44px 1fr 1.6fr 1fr; gap: 6px; font-size: 11.5px; }
+.pv-grid .h { color: var(--faint); font-weight: 600; padding-bottom: 4px; }
+.pv-time { color: var(--faint); font-size: 11px; }
+.pv-b { border-radius: 6px; padding: 5px 7px; color: color-mix(in srgb, var(--c) 70%, #fff); background: color-mix(in srgb, var(--c) 16%, var(--panel)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-b.e { background: var(--panel-3); color: var(--text); border: 0; border-left: 3px solid var(--c); }
+.pv-b.call { background: color-mix(in srgb, var(--pink) 18%, var(--panel)); color: #ffd1e8; border-left: 2px solid var(--pink); }
+.pv-b.e span { color: var(--muted); display: block; overflow: hidden; text-overflow: ellipsis; }
+
+/* Short facts: open, no boxes. Step 3 has four in a row; the tour has six in a 3 × 2 grid. */
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; margin: 36px 0 0; }
+.facts > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; color: color-mix(in srgb, var(--text) 65%, transparent); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.facts div b { color: var(--text); display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.facts .ic { width: 36px; height: 36px; border-radius: 50%; background: var(--panel-2); color: var(--accent); display: grid; place-items: center; flex: none; }
+.facts.tour { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; margin-top: 0; }
+
+/* Two switches in one quiet card */
+.opts { border-radius: 20px; background: var(--panel-2); }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; font-size: 14.5px; font-weight: 500; }
+.opt + .opt { border-top: 1px solid var(--border); }
+.opt span.h { display: block; color: var(--muted); font-size: 12.5px; font-weight: 500; margin-top: 4px; }
+
+/* Access */
+.perm { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border-radius: 20px; background: var(--panel-2); margin-bottom: 14px; }
+.perm .ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-3); color: var(--accent); flex: none; }
+.perm .grow { flex: 1; min-width: 0; }
+.perm h4 { margin: 2px 0 6px; font-size: 14.5px; }
+.perm p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.perm ol { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; font-weight: 500; line-height: 1.7; }
+.status { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.status.ok { color: var(--good); }
+.status.wait { color: var(--warn); }
+.status.bad { color: var(--bad); }
+.blist { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.warnbox { margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: color-mix(in srgb, var(--warn) 10%, transparent); color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+
+/* Buttons inside cards are pills too */
+.perm .btn, .ob-card .btn.sm { border-radius: 999px; height: 34px; padding: 0 18px; font-family: var(--side-font); font-weight: 600; }
+.blist .pill { background: var(--panel-3); padding: 4px 12px; }
+
+/* "Your role" box: its own row, with room above it */
+#other { margin-top: 28px; height: 46px; font-size: 15px; }

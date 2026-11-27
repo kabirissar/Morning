@@ -1,0 +1,27 @@
+# Dependencies and builds
+node_modules/
+dist/
+out/
+
+# Personal data — never commit (Daybook stores real data in ~/Library/Application Support/Daybook)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+settings.json
+.env
+.env.*
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Design inspiration screenshots (other companies’ apps; keep out of the repo)
+design-references/
+
+# Fonts that may not be shared (Gilroy): kept on this Mac only
+src/renderer/fonts/local/
+
+# Old copies kept while redesigning — never commit or ship them
+*.bak

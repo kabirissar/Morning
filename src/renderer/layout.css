@@ -1,0 +1,69 @@
+/* Collapsible panels + small spacing fixes for Morning. */
+
+/* sidebar toggle, sits next to the window buttons */
+.ly-sidebtn { position: fixed; left: 84px; top: 6px; z-index: 60; width: 28px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: #8a8a8a; display: grid; place-items: center; cursor: pointer; -webkit-app-region: no-drag; transition: background .15s, color .15s; }
+.ly-sidebtn:hover { background: rgba(255, 255, 255, .08); color: #e6e6e6; }
+.ly-sidebtn svg { width: 16px; height: 16px; }
+
+/* collapse the left sidebar (day and night) */
+.shell { transition: grid-template-columns .32s cubic-bezier(.3, .8, .3, 1); }
+.side { transition: opacity .2s ease; }
+body.side-off .shell { grid-template-columns: 0 minmax(0, 1fr); }
+body.side-off .side { opacity: 0; pointer-events: none; }
+body.side-off .top { padding-left: 128px; }
+.top { transition: padding .32s cubic-bezier(.3, .8, .3, 1); }
+.mm-room { transition: grid-template-columns .32s cubic-bezier(.3, .8, .3, 1); }
+.mm-side { transition: opacity .2s ease; }
+body.side-off .mm-room { grid-template-columns: 0 minmax(0, 1fr); }
+body.side-off .mm-side { opacity: 0; pointer-events: none; }
+body.side-off .mm-name { opacity: 0; }
+.mm-name { transition: opacity .2s ease; }
+
+/* collapse the calendar summary panel */
+.cal { transition: grid-template-columns .32s cubic-bezier(.3, .8, .3, 1), gap .32s; }
+body.calside-off .cal { grid-template-columns: minmax(0, 1fr) 0; gap: 0; }
+body.calside-off .cal-side { opacity: 0; border-width: 0; pointer-events: none; }
+.ly-calbtn { width: 30px; height: 30px !important; padding: 0 !important; display: inline-grid; place-items: center; }
+.ly-calbtn svg { width: 16px; height: 16px; }
+.ly-calbtn[aria-pressed="false"] { color: var(--muted); }
+
+/* the lamp gets its own gutter on the right instead of hanging over the content */
+.main { transition: padding .5s cubic-bezier(.3, .8, .3, 1); }
+body.mm-lamp .main { padding-right: 64px; }
+
+/* dropdowns: draw our own chevron so it stays inside the box */
+select.input { -webkit-appearance: none; appearance: none; padding: 0 30px 0 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a0a0a0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px 12px; cursor: pointer; }
+
+/* breathing room in the header and summary panel */
+.tools { gap: 10px; }
+.side-sec { padding: 16px 18px; }
+.side-h { padding: 14px 18px; }
+
+/* calendar: short blocks centre their one line instead of clipping it; calmer column widths */
+.blk.h-s { display: flex; flex-direction: column; justify-content: center; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 1.2; }
+.blk.h-s.lift { justify-content: flex-start; padding-top: 4px !important; padding-bottom: 5px !important; }
+/* minmax(0, …): columns follow these proportions only, never their content, so the header and grid lines line up */
+.cal-head, .cal-grid { grid-template-columns: 64px minmax(0, 1.15fr) minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, .5fr) minmax(0, .8fr) minmax(0, .9fr); }
+body.mm-lamp .main { padding-right: 72px; }
+
+/* ---------- audit fixes (Nov 20) ---------- */
+/* stat cards: keep the big number on one line, give each card room */
+.stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.stat { padding: 18px 20px; }
+.stat .v { white-space: nowrap; }
+.stat .l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* settings: long paths wrap; on narrow windows the label column stacks above the fields */
+.set-sec .desc { overflow-wrap: anywhere; }
+.field > label:not(.switch) { min-width: 0; }
+.field { flex-wrap: wrap; row-gap: 8px; }
+@media (max-width: 1150px) {
+  .set-sec { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .fields { max-width: none; }
+}
+@media (max-width: 1000px) {
+  .field .input, .field .input.w-l { width: 100%; max-width: 320px; }
+}
+
+/* buttons in a card wrap as a tidy row */
+.card .btn + .btn { margin-left: 0; }

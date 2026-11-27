@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Morning</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="midnight.css">
+<link rel="stylesheet" href="tasks.css">
+<link rel="stylesheet" href="layout.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="side-drag drag"></div>
+    <aside class="side">
+      <div class="brand">Morning</div>
+      <nav id="nav"></nav>
+      <div class="status" id="status"></div>
+    </aside>
+    <main class="main">
+      <header class="top drag">
+        <div><h1 id="title"></h1><div class="subtitle" id="subtitle"></div></div>
+        <div class="tools no-drag" id="tools"></div>
+      </header>
+      <div class="page" id="page"></div>
+    </main>
+  </div>
+  <div class="toast-msg" id="flash"></div>
+<script src="common.js"></script>
+<script src="dashboard.js"></script>
+<script src="tasks.js"></script>
+<script src="midnight.js"></script>
+<script src="layout.js"></script>
+</body>
+</html>
